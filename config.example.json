@@ -1,0 +1,70 @@
+{
+  "_comment": "EM Paper non-secret config. Copy to config.json and fill in your own values. Secrets (UMAMI_API_KEY) live in .env, never here. config.json is gitignored.",
+  "timezone": "Asia/Taipei",
+  "server": {
+    "port": 8830,
+    "host": "0.0.0.0",
+    "trustedCidrs": [
+      "127.0.0.0/8",
+      "::1/128",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16",
+      "100.64.0.0/10"
+    ]
+  },
+  "umami": {
+    "baseUrl": "https://umami.example.com",
+    "websites": [
+      { "label": "site-one.com", "domain": "site-one.com", "id": "00000000-0000-0000-0000-000000000001" },
+      { "label": "site-two.com", "domain": "site-two.com", "id": "00000000-0000-0000-0000-000000000002" },
+      { "label": "site-three.com", "domain": "site-three.com", "id": "00000000-0000-0000-0000-000000000003" },
+      { "label": "site-four.com", "domain": "site-four.com", "id": "00000000-0000-0000-0000-000000000004" }
+    ]
+  },
+  "currency": {
+    "base": "USD",
+    "pairs": [
+      { "label": "USD", "from": "USD", "to": "TWD" },
+      { "label": "CNY", "from": "CNY", "to": "TWD" }
+    ]
+  },
+  "aiAccounts": [
+    { "id": "codex-01", "label": "Codex 01", "provider": "codex", "authFile": "/opt/cliproxyapi/auth/codex-ACCOUNT-ONE.json" },
+    { "id": "codex-02", "label": "Codex 02", "provider": "codex", "authFile": "/opt/cliproxyapi/auth/codex-ACCOUNT-TWO.json" },
+    { "id": "claude", "label": "Claude", "provider": "claude", "authFile": "/opt/cliproxyapi/auth/claude-ACCOUNT.json" }
+  ],
+  "spotify": {
+    "hermesAuthPath": "/home/youruser/.hermes/auth.json"
+  },
+  "homework": {
+    "moodleBin": "/home/youruser/.local/bin/moodle",
+    "maxVisible": 6
+  },
+  "wallpaper": {
+    "dir": "/path/to/your/photos",
+    "rotationHours": 6,
+    "rotationMinutes": null,
+    "reindexHours": 12,
+    "processing": {
+      "maxWidth": 1600,
+      "maxHeight": 2000,
+      "quality": 90,
+      "brightness": 1.04,
+      "saturation": 1.1,
+      "contrast": 1.06,
+      "sharpenSigma": 0.6,
+      "gamma": 1.0,
+      "smartCrop": true,
+      "cropAspect": 0.75
+    }
+  },
+  "intervals": {
+    "spotifySeconds": 20,
+    "umamiMinutes": 60,
+    "currencyMinutes": 120,
+    "homeworkMinutes": 5,
+    "aiUsageMinutes": 5,
+    "wallpaperHours": 6
+  }
+}

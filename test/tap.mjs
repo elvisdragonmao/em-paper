@@ -1,0 +1,15 @@
+import { chromium } from "playwright";
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1240, height: 930 }, deviceScaleFactor: 2 });
+const p = await ctx.newPage();
+await p.goto("http://127.0.0.1:8830/", { waitUntil: "domcontentloaded" });
+await p.waitForTimeout(3500);
+const before = await p.getAttribute(".wall-img", "src");
+const box = await p.locator(".blk-wall").boundingBox();
+await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+await p.waitForTimeout(4000);
+const after = await p.getAttribute(".wall-img", "src");
+console.log("before:", before);
+console.log("after :", after);
+console.log(before !== after ? "PASS: wallpaper changed on tap" : "FAIL: wallpaper did not change");
+await b.close();

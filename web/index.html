@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>EM Paper</title>
+  </head>
+  <body>
+    <main id="board" class="board" data-orient="landscape">
+      <!-- LEFT -->
+      <div class="col col-left">
+        <section id="m-date" class="blk blk-date" aria-label="date"></section>
+        <section id="m-cal" class="blk blk-cal" aria-label="calendar"></section>
+        <section id="m-wall" class="blk blk-wall" aria-label="wallpaper"></section>
+        <section id="m-fx" class="blk blk-fx" aria-label="exchange rates"></section>
+      </div>
+      <!-- divider -->
+      <div class="col-rule" aria-hidden="true"></div>
+      <!-- RIGHT -->
+      <div class="col col-right">
+        <section id="m-spotify" class="blk blk-spotify" aria-label="now playing"></section>
+        <section id="m-analytics" class="blk blk-analytics" aria-label="analytics"></section>
+        <section id="m-ai" class="blk blk-ai" aria-label="ai usage"></section>
+        <section id="m-hw" class="blk blk-hw" aria-label="homework"></section>
+      </div>
+    </main>
+    <aside id="debug" class="debug" hidden></aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
